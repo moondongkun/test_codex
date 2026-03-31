@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseKPI | AI KPI Systems & Performance Analytics</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="badge">AI-powered KPI Intelligence</p>
+        <h1>팀 성과를 예측하고, KPI를 자동 최적화하세요</h1>
+        <p class="subtitle">
+          PulseKPI는 실시간 성과 데이터와 AI 인사이트를 결합해 목표 달성 확률,
+          리스크, 우선 실행 항목을 한눈에 보여줍니다.
+        </p>
+        <div class="hero-actions">
+          <button id="runAi" class="btn primary">AI 분석 실행</button>
+          <button id="seedData" class="btn secondary">샘플 데이터 불러오기</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <section class="panel">
+        <h2>KPI 입력</h2>
+        <p class="panel-desc">KPI명, 현재값, 목표값, 증감률(%)을 입력하세요.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>KPI</th>
+              <th>현재값</th>
+              <th>목표값</th>
+              <th>증감률(%)</th>
+            </tr>
+          </thead>
+          <tbody id="kpiRows"></tbody>
+        </table>
+        <button id="addRow" class="btn tertiary">행 추가</button>
+      </section>
+
+      <section class="panel">
+        <h2>퍼포먼스 요약</h2>
+        <div class="metrics" id="metrics"></div>
+        <canvas id="kpiChart" height="200"></canvas>
+      </section>
+
+      <section class="panel full">
+        <h2>AI 인사이트</h2>
+        <div id="insights" class="insights muted">분석 실행 버튼을 눌러주세요.</div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 PulseKPI • AI-based KPI Systems</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
