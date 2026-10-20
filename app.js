@@ -10,10 +10,19 @@ const metrics = document.getElementById('metrics');
 const insights = document.getElementById('insights');
 let chart;
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function rowTemplate(row = { name: '', current: '', target: '', growth: '' }) {
   const tr = document.createElement('tr');
   tr.innerHTML = `
-    <td><input value="${row.name}" placeholder="KPI 이름" /></td>
+    <td><input value="${escapeHtml(row.name)}" placeholder="KPI 이름" /></td>
     <td><input type="number" value="${row.current}" placeholder="0" /></td>
     <td><input type="number" value="${row.target}" placeholder="0" /></td>
     <td><input type="number" step="0.1" value="${row.growth}" placeholder="0" /></td>
@@ -32,7 +41,7 @@ function getData() {
         growth: Number(growth)
       };
     })
-    .filter((x) => x.name && Number.isFinite(x.current) && Number.isFinite(x.target) && Number.isFinite(x.growth));
+    .filter((x) => x.name && Number.isFinite(x.current) && Number.isFinite(x.target) && x.target > 0 && Number.isFinite(x.growth));
 }
 
 function renderMetrics(data) {
@@ -93,14 +102,14 @@ function runAnalysis() {
     .map((k) => {
       const projected = k.current * (1 + k.growth / 100 * 3);
       const hit = projected >= k.target;
-      return `${k.name}: 3개월 예측 ${projected.toFixed(1)} (${hit ? '목표 달성 가능' : '추가 액션 필요'})`;
+      return `${escapeHtml(k.name)}: 3개월 예측 ${projected.toFixed(1)} (${hit ? '목표 달성 가능' : '추가 액션 필요'})`;
     })
     .map((text) => `<div class="insight-item">${text}</div>`)
     .join('');
 
   insights.innerHTML = `
-    <div class="insight-item"><strong>우선 관리 KPI:</strong> ${topRisk.name} (달성률 ${(topRisk.current / topRisk.target * 100).toFixed(1)}%)</div>
-    <div class="insight-item"><strong>성장 모멘텀:</strong> ${topMomentum.name} (증감률 ${topMomentum.growth.toFixed(1)}%)</div>
+    <div class="insight-item"><strong>우선 관리 KPI:</strong> ${escapeHtml(topRisk.name)} (달성률 ${(topRisk.current / topRisk.target * 100).toFixed(1)}%)</div>
+    <div class="insight-item"><strong>성장 모멘텀:</strong> ${escapeHtml(topMomentum.name)} (증감률 ${topMomentum.growth.toFixed(1)}%)</div>
     ${forecast}
   `;
 }

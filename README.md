@@ -1,20 +1,53 @@
 # PulseKPI
 
-AI-based KPI systems와 performance analytics를 빠르게 시연할 수 있는 단일 페이지 웹사이트입니다.
+A single-page KPI dashboard: enter your KPIs, see how far each is from target,
+and get a quick three-month outlook. It runs in the browser with no build step
+or backend.
 
-## 기능
-- KPI 데이터 입력/수정
-- 평균 달성률, 평균 성장률, 리스크 KPI 자동 계산
-- 현재값 vs 목표값 차트 시각화 (Chart.js)
-- 간단한 AI 스타일 인사이트/3개월 예측 생성
+**[Live demo →](https://moondongkun.github.io/pulsekpi/)**
 
-## 실행 방법
-정적 파일 기반이라 별도 빌드 없이 브라우저에서 `index.html`을 열면 됩니다.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?logo=chartdotjs&logoColor=white)
 
-간단한 로컬 서버 예시:
+![PulseKPI dashboard](docs/screenshot.png)
+
+## Features
+
+- **Editable KPI table**: name, current value, target and monthly growth rate; add as many rows as you like.
+- **Summary metrics**: average attainment, average growth, and a count of at-risk KPIs (below 75% of target).
+- **Current vs. target chart**, rendered with Chart.js.
+- **Insights panel**:
+  - the KPI furthest behind target
+  - the KPI with the strongest momentum
+  - a three-month linear projection for each KPI, flagged as on track or needing action
+
+The insights are simple, transparent rules (ratios, sorting and linear
+projection). No machine-learning model is involved, so every number can be
+traced back to the inputs.
+
+The interface text is in Korean.
+
+## Running locally
+
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-이후 `http://localhost:8000` 접속.
+Then visit <http://localhost:8000>.
+
+## Project structure
+
+```
+├── index.html     # layout
+├── styles.css     # dark theme, responsive two-column grid
+├── app.js         # table state, metrics, chart, insight rules
+└── .github/workflows/pages.yml   # deploys the site to GitHub Pages on push to main
+```
+
+## License
+
+[MIT](LICENSE) © Dongkun Moon
